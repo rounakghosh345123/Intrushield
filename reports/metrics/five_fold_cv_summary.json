@@ -1,0 +1,74 @@
+{
+    "mean": {
+        "Accuracy": 0.998376,
+        "Balanced_Accuracy": 0.9108271404966961,
+        "Macro_Precision": 0.8890273747447919,
+        "Macro_Recall": 0.9108271404966961,
+        "Macro_F1": 0.8960821051651868,
+        "Weighted_F1": 0.9983982861681872,
+        "Training_Time": 63.45340442657471
+    },
+    "standard_deviation": {
+        "Accuracy": 0.00017966635745182035,
+        "Balanced_Accuracy": 0.014043363005105383,
+        "Macro_Precision": 0.019010320093101073,
+        "Macro_Recall": 0.014043363005105383,
+        "Macro_F1": 0.014175048555414408,
+        "Weighted_F1": 0.0001902877464473773,
+        "Training_Time": 4.649833632318811
+    },
+    "folds": [
+        {
+            "Fold": 1,
+            "Accuracy": 0.99822,
+            "Balanced_Accuracy": 0.9000932714928979,
+            "Macro_Precision": 0.8793020319911972,
+            "Macro_Recall": 0.9000932714928979,
+            "Macro_F1": 0.8880638209848771,
+            "Weighted_F1": 0.998214579649947,
+            "Training_Time": 68.17749834060669
+        },
+        {
+            "Fold": 2,
+            "Accuracy": 0.9986,
+            "Balanced_Accuracy": 0.9284563599961442,
+            "Macro_Precision": 0.9220875104486658,
+            "Macro_Recall": 0.9284563599961442,
+            "Macro_F1": 0.9184851943289954,
+            "Weighted_F1": 0.9986238649589166,
+            "Training_Time": 66.7687919139862
+        },
+        {
+            "Fold": 3,
+            "Accuracy": 0.99824,
+            "Balanced_Accuracy": 0.9116676032080125,
+            "Macro_Precision": 0.8817813343825072,
+            "Macro_Recall": 0.9116676032080125,
+            "Macro_F1": 0.8924483292625389,
+            "Weighted_F1": 0.9982802667178717,
+            "Training_Time": 56.70132327079773
+        },
+        {
+            "Fold": 4,
+            "Accuracy": 0.99828,
+            "Balanced_Accuracy": 0.8940706522515702,
+            "Macro_Precision": 0.8748151327387154,
+            "Macro_Recall": 0.8940706522515702,
+            "Macro_F1": 0.8815813486976576,
+            "Weighted_F1": 0.9982890912215554,
+            "Training_Time": 60.9718177318573
+        },
+        {
+            "Fold": 5,
+            "Accuracy": 0.99854,
+            "Balanced_Accuracy": 0.9198478155348556,
+            "Macro_Precision": 0.8871508641628739,
+            "Macro_Recall": 0.9198478155348556,
+            "Macro_F1": 0.899831832551865,
+            "Weighted_F1": 0.9985836282926449,
+            "Training_Time": 64.64759087562561
+        }
+    ],
+    "sample_size": 250000,
+    "model": "HistGradientBoostingClassifier"
+}

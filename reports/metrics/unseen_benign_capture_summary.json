@@ -1,0 +1,13 @@
+{
+    "training_capture_files": 6,
+    "held_out_capture_files": [
+        "Monday-WorkingHours.pcap_ISCX.csv",
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv"
+    ],
+    "training_observations": 2012095,
+    "held_out_observations": 818465,
+    "false_positives": 32813,
+    "false_positive_rate": 0.0400909018711857,
+    "benign_recall": 0.9599090981288143,
+    "training_time_seconds": 519.5970718860626
+}

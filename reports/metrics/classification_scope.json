@@ -1,0 +1,26 @@
+{
+    "dataset": "CICIDS2017",
+    "classification_type": "Multiclass",
+    "retained_classes": [
+        "BENIGN",
+        "DoS Hulk",
+        "PortScan",
+        "DDoS",
+        "DoS GoldenEye",
+        "FTP-Patator",
+        "SSH-Patator",
+        "DoS slowloris",
+        "DoS Slowhttptest",
+        "Bot",
+        "Web Attack - Brute Force",
+        "Web Attack - XSS"
+    ],
+    "excluded_classes": [
+        "Infiltration",
+        "Web Attack - SQL Injection",
+        "Heartbleed"
+    ],
+    "number_of_classes": 12,
+    "retained_observations": 2830675,
+    "excluded_observations": 68
+}

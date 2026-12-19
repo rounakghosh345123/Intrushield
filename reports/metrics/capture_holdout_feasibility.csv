@@ -1,0 +1,9 @@
+Held_Out_File,Training_Classes,Missing_Classes,All_Classes_Available
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,11,DDoS,False
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,11,PortScan,False
+Friday-WorkingHours-Morning.pcap_ISCX.csv,11,Bot,False
+Monday-WorkingHours.pcap_ISCX.csv,12,None,True
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,12,None,True
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,10,"Web Attack - Brute Force, Web Attack - XSS",False
+Tuesday-WorkingHours.pcap_ISCX.csv,10,"FTP-Patator, SSH-Patator",False
+Wednesday-workingHours.pcap_ISCX.csv,8,"DoS GoldenEye, DoS Hulk, DoS Slowhttptest, DoS slowloris",False

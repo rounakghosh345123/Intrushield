@@ -1,0 +1,51 @@
+# Original CICIDS2017 data
+data/raw/
+
+# Uncompressed demo dataset
+data/demo/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Environment
+.env
+.venv/
+venv/
+
+# Temporary files
+*.tmp
+
+# Generated prediction outputs
+intrushield_predictions.csv
+*_predictions.csv
+
+# Original CICIDS2017 datasets
+data/raw/
+
+# Large intermediate research datasets
+data/interim/
+data/processed/train.csv
+
+# Demo dataset: retain compressed version only
+data/demo/*.csv
+!data/demo/*.csv.gz
+
+# Experimental model artifacts
+models/extra_trees.joblib
+
+# Generated prediction files
+*_predictions.csv
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Environments and secrets
+.venv/
+venv/
+.env
+
+data/processed/train.csv.gz

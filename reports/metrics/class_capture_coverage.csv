@@ -1,0 +1,13 @@
+Label,Capture_Files,Total_Observations
+Bot,1,1953
+DDoS,1,128013
+DoS GoldenEye,1,10286
+DoS Hulk,1,172719
+DoS slowloris,1,5384
+DoS Slowhttptest,1,5228
+FTP-Patator,1,5933
+PortScan,1,90255
+Web Attack - Brute Force,1,1470
+SSH-Patator,1,3219
+Web Attack - XSS,1,652
+BENIGN,8,2095679

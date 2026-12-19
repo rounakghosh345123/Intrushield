@@ -1,0 +1,57 @@
+INTRUSHIELD V3
+Machine Learning-Based Network Intrusion Detection System
+
+PROJECT OVERVIEW
+
+INTRUSHIELD V3 is a multiclass network intrusion detection
+system developed using classical machine learning.
+
+DATASET
+
+CICIDS2017.
+
+CLASSIFICATION
+
+12 traffic classes, including BENIGN and 11 attack categories.
+
+PREPROCESSING
+
+- Missing-value handling
+- Infinite-value handling
+- Invalid duration removal
+- Feature schema verification
+- Duplicate analysis
+- Conflicting-label investigation
+- Training-only imputation
+
+MODEL
+
+HistGradientBoostingClassifier.
+
+EVALUATION
+
+- Baseline model comparisons
+- Class-weighted experiments
+- Regularisation experiments
+- Focal-inspired weighting experiments
+- Hyperparameter comparisons
+- Five-fold stratified cross-validation
+- Capture-aware benign generalisation analysis
+- Untouched random test evaluation
+
+IMPORTANT EVALUATION LIMITATION
+
+The CICIDS2017 attack classes are associated with specific
+capture files. Therefore, the random split does not establish
+generalisation to unseen attack capture campaigns.
+
+The capture-aware benign experiment evaluates false alarms
+on selected held-out benign captures only.
+
+DEPLOYMENT
+
+The saved model bundle includes the fitted imputer,
+feature schema and classifier.
+
+The system currently supports CSV-based inference.
+It does not claim live packet capture capability.

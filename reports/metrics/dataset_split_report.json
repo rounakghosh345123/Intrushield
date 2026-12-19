@@ -1,0 +1,111 @@
+{
+    "random_state": 42,
+    "split_ratio": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15
+    },
+    "original_deduplicated_rows": 2522187,
+    "conflicting_rows_removed": 1396,
+    "final_rows": 2520791,
+    "features": 69,
+    "class_distribution": {
+        "BENIGN": {
+            "train": 1466975,
+            "validation": 314352,
+            "test": 314352
+        },
+        "DoS Hulk": {
+            "train": 120903,
+            "validation": 25908,
+            "test": 25908
+        },
+        "DDoS": {
+            "train": 89609,
+            "validation": 19202,
+            "test": 19202
+        },
+        "PortScan": {
+            "train": 63179,
+            "validation": 13538,
+            "test": 13538
+        },
+        "DoS GoldenEye": {
+            "train": 7200,
+            "validation": 1543,
+            "test": 1543
+        },
+        "FTP-Patator": {
+            "train": 4153,
+            "validation": 890,
+            "test": 890
+        },
+        "DoS slowloris": {
+            "train": 3769,
+            "validation": 807,
+            "test": 808
+        },
+        "DoS Slowhttptest": {
+            "train": 3660,
+            "validation": 784,
+            "test": 784
+        },
+        "SSH-Patator": {
+            "train": 2253,
+            "validation": 483,
+            "test": 483
+        },
+        "Bot": {
+            "train": 1367,
+            "validation": 293,
+            "test": 293
+        },
+        "Web Attack - Brute Force": {
+            "train": 1029,
+            "validation": 221,
+            "test": 220
+        },
+        "Web Attack - XSS": {
+            "train": 456,
+            "validation": 98,
+            "test": 98
+        }
+    },
+    "feature_overlap": {
+        "train_validation": 0,
+        "train_test": 0,
+        "validation_test": 0
+    },
+    "source_distribution": {
+        "train": {
+            "Wednesday-workingHours.pcap_ISCX.csv": 413057,
+            "Monday-WorkingHours.pcap_ISCX.csv": 351985,
+            "Tuesday-WorkingHours.pcap_ISCX.csv": 287493,
+            "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 171644,
+            "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": 156059,
+            "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 148398,
+            "Friday-WorkingHours-Morning.pcap_ISCX.csv": 126254,
+            "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 109663
+        },
+        "validation": {
+            "Wednesday-workingHours.pcap_ISCX.csv": 88839,
+            "Monday-WorkingHours.pcap_ISCX.csv": 75312,
+            "Tuesday-WorkingHours.pcap_ISCX.csv": 61402,
+            "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 36588,
+            "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": 33536,
+            "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 31710,
+            "Friday-WorkingHours-Morning.pcap_ISCX.csv": 27260,
+            "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 23472
+        },
+        "test": {
+            "Wednesday-workingHours.pcap_ISCX.csv": 88674,
+            "Monday-WorkingHours.pcap_ISCX.csv": 75476,
+            "Tuesday-WorkingHours.pcap_ISCX.csv": 61258,
+            "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv": 37154,
+            "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv": 33507,
+            "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv": 31876,
+            "Friday-WorkingHours-Morning.pcap_ISCX.csv": 26660,
+            "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv": 23514
+        }
+    }
+}

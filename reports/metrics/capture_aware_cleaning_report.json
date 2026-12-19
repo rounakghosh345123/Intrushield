@@ -1,0 +1,10 @@
+{
+    "initial_training_rows": 1772814,
+    "conflicting_signatures_removed": 91,
+    "conflicting_rows_removed": 182,
+    "final_training_rows": 1772632,
+    "held_out_rows_preserved": 748766,
+    "remaining_conflicts": 0,
+    "remaining_duplicate_feature_vectors": 0,
+    "cross_partition_overlap": 0
+}

@@ -1,0 +1,13 @@
+{
+    "model": "HistGradientBoostingClassifier",
+    "training_samples": 500000,
+    "validation_samples": 378119,
+    "accuracy": 0.9988469238520148,
+    "balanced_accuracy": 0.9021544344191798,
+    "macro_precision": 0.9069332660381085,
+    "macro_recall": 0.9021544344191798,
+    "macro_f1": 0.9043007795299417,
+    "weighted_f1": 0.9988352483152927,
+    "training_time_seconds": 54.26995778083801,
+    "validation_inference_seconds": 5.0210349559783936
+}

@@ -1,0 +1,13 @@
+Label,Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,Friday-WorkingHours-Morning.pcap_ISCX.csv,Monday-WorkingHours.pcap_ISCX.csv,Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,Tuesday-WorkingHours.pcap_ISCX.csv,Wednesday-workingHours.pcap_ISCX.csv
+BENIGN,95089,121729,178221,502773,245386,154527,401001,396953
+Bot,0,0,1953,0,0,0,0,0
+DDoS,128013,0,0,0,0,0,0,0
+DoS GoldenEye,0,0,0,0,0,0,0,10286
+DoS Hulk,0,0,0,0,0,0,0,172719
+DoS Slowhttptest,0,0,0,0,0,0,0,5228
+DoS slowloris,0,0,0,0,0,0,0,5384
+FTP-Patator,0,0,0,0,0,0,5933,0
+PortScan,0,90255,0,0,0,0,0,0
+SSH-Patator,0,0,0,0,0,0,3219,0
+Web Attack - Brute Force,0,0,0,0,0,1470,0,0
+Web Attack - XSS,0,0,0,0,0,652,0,0

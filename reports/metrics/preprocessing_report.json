@@ -1,0 +1,67 @@
+{
+    "input_rows": 2830743,
+    "retained_rows": 2830560,
+    "excluded_by_class_scope": 68,
+    "negative_duration_removed": 115,
+    "infinite_values_replaced": 4376,
+    "remaining_missing_values": 5734,
+    "final_feature_count": 69,
+    "class_distribution": {
+        "DDoS": 128027,
+        "BENIGN": 2272982,
+        "PortScan": 158930,
+        "Bot": 1966,
+        "Web Attack - Brute Force": 1507,
+        "Web Attack - XSS": 652,
+        "FTP-Patator": 7938,
+        "SSH-Patator": 5897,
+        "DoS Hulk": 231073,
+        "DoS slowloris": 5796,
+        "DoS Slowhttptest": 5499,
+        "DoS GoldenEye": 10293
+    },
+    "unknown_labels": [],
+    "duplicate_feature_verified": true,
+    "file_summaries": [
+        {
+            "file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+            "input_rows": 225745,
+            "retained_rows": 225743
+        },
+        {
+            "file": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+            "input_rows": 286467,
+            "retained_rows": 286431
+        },
+        {
+            "file": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+            "input_rows": 191033,
+            "retained_rows": 191024
+        },
+        {
+            "file": "Monday-WorkingHours.pcap_ISCX.csv",
+            "input_rows": 529918,
+            "retained_rows": 529903
+        },
+        {
+            "file": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+            "input_rows": 288602,
+            "retained_rows": 288562
+        },
+        {
+            "file": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+            "input_rows": 170366,
+            "retained_rows": 170334
+        },
+        {
+            "file": "Tuesday-WorkingHours.pcap_ISCX.csv",
+            "input_rows": 445909,
+            "retained_rows": 445892
+        },
+        {
+            "file": "Wednesday-workingHours.pcap_ISCX.csv",
+            "input_rows": 692703,
+            "retained_rows": 692671
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+Source_File,Test,Train,Validation
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,33507,156059,33536
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,31876,148398,31710
+Friday-WorkingHours-Morning.pcap_ISCX.csv,26660,126254,27260
+Monday-WorkingHours.pcap_ISCX.csv,75476,351985,75312
+Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv,37154,171644,36588
+Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv,23514,109663,23472
+Tuesday-WorkingHours.pcap_ISCX.csv,61258,287493,61402
+Wednesday-workingHours.pcap_ISCX.csv,88674,413057,88839
