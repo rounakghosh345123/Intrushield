@@ -1,51 +1,190 @@
-# Original CICIDS2017 data
+# ==========================================
+# INTRUSHIELD V3 - GIT IGNORE
+# ==========================================
+
+
+# 1. ORIGINAL CICIDS2017 DATASETS
+# ------------------------------------------
+
 data/raw/
-
-# Uncompressed demo dataset
-data/demo/*.csv
-
-# Python
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-
-# Environment
-.env
-.venv/
-venv/
-
-# Temporary files
-*.tmp
-
-# Generated prediction outputs
-intrushield_predictions.csv
-*_predictions.csv
-
-# Original CICIDS2017 datasets
-data/raw/
-
-# Large intermediate research datasets
 data/interim/
-data/processed/train.csv
+data/processed/
 
-# Demo dataset: retain compressed version only
+# Ignore temporary dataset exports
+*.parquet
+*.feather
+
+
+# 2. DEMONSTRATION DATASET
+# ------------------------------------------
+
+# Ignore uncompressed demo CSV files
 data/demo/*.csv
+
+# Keep compressed demonstration dataset
 !data/demo/*.csv.gz
 
-# Experimental model artifacts
-models/extra_trees.joblib
 
-# Generated prediction files
+# 3. MODEL ARTIFACTS
+# ------------------------------------------
+
+# Ignore experimental and intermediate models
+models/*
+
+# Keep final production model
+!models/intrushield_v3_final.joblib
+
+# Keep model metadata
+!models/model_metadata.json
+
+
+# 4. GENERATED PREDICTION FILES
+# ------------------------------------------
+
 *_predictions.csv
+intrushield_predictions.csv
 
-# Python
+# Generated inference results
+prediction_results/
+inference_results/
+backend/results/
+backend/uploads/
+backend/outputs/
+
+# Temporary exports
+*.tmp
+*.temp
+
+
+# 5. PYTHON ENVIRONMENT
+# ------------------------------------------
+
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+.Python
+build/
+dist/
+downloads/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Jupyter temporary files
 .ipynb_checkpoints/
 
-# Environments and secrets
-.venv/
-venv/
-.env
 
-data/processed/train.csv.gz
+# 6. ENVIRONMENT VARIABLES AND SECRETS
+# ------------------------------------------
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+
+secrets/
+credentials/
+config/secrets/
+
+
+# 7. LOGS AND DATABASE FILES
+# ------------------------------------------
+
+*.log
+logs/
+
+*.db
+*.sqlite
+*.sqlite3
+
+
+# 8. FRONTEND DEPENDENCIES
+# ------------------------------------------
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Frontend build outputs
+frontend/dist/
+frontend/build/
+
+
+# 9. IDE AND EDITOR FILES
+# ------------------------------------------
+
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+
+
+# 10. OPERATING SYSTEM FILES
+# ------------------------------------------
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+.directory
+
+
+# 11. FLASK AND WEB APPLICATION TEMPORARY FILES
+# ------------------------------------------
+
+instance/
+.webassets-cache/
+
+# Temporary uploads
+uploads/
+temp/
+tmp/
+
+
+# 12. LARGE ARCHIVES AND BACKUPS
+# ------------------------------------------
+
+*.bak
+*.old
+*.orig
+*.backup
+
+# Compressed research archives
+*.zip
+*.7z
+*.rar
+
+
+# ==========================================
+# END OF INTRUSHIELD V3 GIT IGNORE
+# ==========================================
