@@ -1,7 +1,7 @@
 // INTRUSHIELD V3 - frontend logic (plain JavaScript, no libraries)
 const API_BASE = "";
-const MAX_BYTES = 250 * 1024 * 1024;
-const state = { file: null, result: null, featureNames: [], classMapping: {} };
+let MAX_BYTES = 250 * 1024 * 1024;
+const state = { file: null, result: null, featureNames: [], classMapping: {}, fileColumns: null, isAnalyzing: false };
 const $ = (id) => document.getElementById(id);
 const PAGE_TITLES = { overview: "Overview", analyze: "Analyze Traffic", intelligence: "Intelligence", reports: "Reports" };
 const ICON_CHECK = '<svg class="icon sm"><use href="#i-check"/></svg>';
@@ -24,17 +24,27 @@ function setStatus(kind, text) {
 }
 async function loadModelInfo() {
   try {
-    const health = await (await fetch(API_BASE + "/health")).json();
-    if (!health.model_loaded) throw new Error("model not loaded");
+    const healthResponse = await fetch(API_BASE + "/health");
+    const health = await healthResponse.json();
+    if (!healthResponse.ok || !health.model_loaded) throw new Error("model not loaded");
+    if (Number.isFinite(Number(health.max_upload_mb)) && Number(health.max_upload_mb) > 0) {
+      MAX_BYTES = Number(health.max_upload_mb) * 1024 * 1024;
+      $("uploadLimitText").textContent = "Maximum file size: " + health.max_upload_mb + " MB · .csv only";
+    }
     setStatus("online", state.result ? "Analysis Completed" : "Model Online");
     $("sideModelMeta").textContent = health.classes + " classes · " + health.features + " features";
     $("engClasses").textContent = health.classes;
     $("engFeatures").textContent = health.features;
     $("engStatus").innerHTML = '<span class="pill safe">ONLINE</span>';
-    const info = await (await fetch(API_BASE + "/model-info")).json();
+    const infoResponse = await fetch(API_BASE + "/model-info");
+    const info = await infoResponse.json();
+    if (!infoResponse.ok || !Array.isArray(info.feature_names) || !info.class_mapping) {
+      throw new Error("model information is unavailable");
+    }
     state.featureNames = info.feature_names;
     state.classMapping = info.class_mapping;
     drawCoverage();
+    updateFileCompatibility();
   } catch (err) {
     setStatus("offline", "Model Offline");
     $("engStatus").innerHTML = '<span class="pill attack">OFFLINE</span>';
@@ -62,24 +72,84 @@ $("analyzeBtn").addEventListener("click", analyzeFile);
 async function handleFile(file) {
   hideMessages();
   if (!file.name.toLowerCase().endsWith(".csv")) { removeFile(); showError("Please upload a .csv file."); return; }
-  if (file.size > MAX_BYTES) { removeFile(); showError("File exceeds the 250 MB limit."); return; }
+  if (file.size > MAX_BYTES) {
+    removeFile();
+    showError("File exceeds the " + (MAX_BYTES / (1024 * 1024)).toLocaleString() + " MB upload limit.");
+    return;
+  }
   state.file = file;
+  state.fileColumns = null;
   $("fileCard").hidden = false;
   $("fileName").textContent = file.name;
   $("analyzeBtn").disabled = false;
   setCompat("Checking...", "");
   // Only the first 200 KB is read for the header; row count comes from the server after analysis.
-  const head = await file.slice(0, 200000).text();
-  const columns = head.split(/\r?\n/)[0].split(",").map((c) => c.trim().replace(/^"|"$/g, ""));
-  $("fileMeta").textContent = formatSize(file.size) + " · .csv · " + columns.length + " columns · rows counted by server";
-  const missing = state.featureNames.filter((f) => !columns.includes(f));
-  $("missingList").textContent = missing.length ? "Missing: " + missing.slice(0, 8).join(", ") + (missing.length > 8 ? " …" : "") : "";
-  if (state.featureNames.length === 0) setCompat("Could not verify features (server offline?)", "");
-  else if (missing.length === 0) setCompat(ICON_CHECK + " Compatible - all " + state.featureNames.length + " features found", "ok");
-  else setCompat(ICON_X + " Missing required features (" + missing.length + ")", "bad");
+  try {
+    const head = await file.slice(0, 200000).text();
+    state.fileColumns = parseCsvHeader(head);
+  } catch (err) {
+    state.fileColumns = null;
+  }
+  if (state.file !== file) return;
+  $("fileMeta").textContent = formatSize(file.size) + " · .csv · " +
+    (state.fileColumns ? state.fileColumns.length + " columns" : "header unavailable") + " · rows counted by server";
+  updateFileCompatibility();
 }
 function setCompat(html, kind) { $("fileCompat").innerHTML = html; $("fileCompat").className = "file-compat " + kind; }
-function removeFile() { state.file = null; fileInput.value = ""; $("fileCard").hidden = true; hideMessages(); }
+function parseCsvHeader(text) {
+  const line = text.replace(/^\uFEFF/, "");
+  const columns = [];
+  let value = "";
+  let quoted = false;
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i];
+    if (char === '"' && quoted && line[i + 1] === '"') {
+      value += '"';
+      i++;
+    } else if (char === '"') {
+      quoted = !quoted;
+    } else if ((char === "\n" || char === "\r") && !quoted) {
+      break;
+    } else if (char === "," && !quoted) {
+      columns.push(value.trim());
+      value = "";
+    } else {
+      value += char;
+    }
+  }
+  if (quoted) return null;
+  columns.push(value.trim());
+  return columns;
+}
+function updateFileCompatibility() {
+  if (!state.file) return;
+  if (!state.fileColumns) {
+    $("missingList").textContent = "";
+    setCompat("Could not read the CSV header; the server will validate the file.", "");
+    $("analyzeBtn").disabled = state.isAnalyzing;
+    return;
+  }
+  const missing = state.featureNames.filter((feature) => !state.fileColumns.includes(feature));
+  $("missingList").textContent = missing.length
+    ? "Missing: " + missing.slice(0, 8).join(", ") + (missing.length > 8 ? " …" : "")
+    : "";
+  if (state.featureNames.length === 0) {
+    setCompat("Could not verify required features (server information unavailable).", "");
+  } else if (missing.length === 0) {
+    setCompat(ICON_CHECK + " Compatible - all " + state.featureNames.length + " required features found", "ok");
+  } else {
+    setCompat(ICON_X + " Missing required features (" + missing.length + ")", "bad");
+  }
+  $("analyzeBtn").disabled = state.isAnalyzing || (state.featureNames.length > 0 && missing.length > 0);
+}
+function removeFile() {
+  state.file = null;
+  state.fileColumns = null;
+  fileInput.value = "";
+  $("fileCard").hidden = true;
+  $("analyzeBtn").disabled = state.isAnalyzing;
+  hideMessages();
+}
 
 // ---------- Analyze ----------
 async function analyzeFile() {
@@ -92,8 +162,8 @@ async function analyzeFile() {
   try {
     const response = await fetch(API_BASE + "/predict", { method: "POST", body: formData });
     const result = await response.json().catch(() => ({ success: false, error: "Unexpected server response (HTTP " + response.status + ")." }));
-    if (!result.success) {
-      let msg = result.error;
+    if (!response.ok || !result.success) {
+      let msg = result.error || "The server could not analyze this CSV.";
       if (result.missing_features) msg += " Missing: " + result.missing_features.slice(0, 6).join(", ") + (result.missing_features.length > 6 ? ", ..." : "");
       showError(msg);
     } else {
@@ -104,15 +174,17 @@ async function analyzeFile() {
     }
   } catch (err) {
     showError("Could not reach the server. Is backend/app.py running?");
+  } finally {
+    setLoading(false);
+    loadModelInfo();
   }
-  setLoading(false);
-  loadModelInfo();   // refreshes status: "Analysis Completed" / "Model Online" / "Model Offline"
 }
 function setLoading(on) {
-  $("analyzeBtn").disabled = on;
+  state.isAnalyzing = on;
   $("spinner").hidden = !on;
   $("progress").hidden = !on;   // indeterminate bar: no fake percentages
   $("analyzeLabel").textContent = on ? "Analyzing..." : "Analyze Traffic";
+  updateFileCompatibility();
 }
 
 // ---------- Dashboard ----------
@@ -168,7 +240,7 @@ function downloadBlob(filename, text, type) {
   link.href = URL.createObjectURL(new Blob([text], { type }));
   link.download = filename;
   link.click();
-  URL.revokeObjectURL(link.href);
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 function exportPredictions() {   // full file generated by the server for ALL records
   if (!state.result) return;
@@ -205,7 +277,7 @@ $("exportReportBtn").addEventListener("click", exportReport);
 // ---------- Helpers ----------
 function showError(msg) { $("errorBox").textContent = msg; $("errorBox").hidden = false; }
 function hideMessages() { $("errorBox").hidden = true; $("successBox").hidden = true; }
-function formatSize(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : (b / 1024).toFixed(1) + " KB"; }
+function formatSize(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : b >= 1024 ? (b / 1024).toFixed(1) + " KB" : b + " bytes"; }
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
 loadModelInfo();

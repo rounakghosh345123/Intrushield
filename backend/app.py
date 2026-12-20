@@ -1,5 +1,6 @@
 import json
 import json
+import os
 import re
 import tempfile
 import time
@@ -20,8 +21,8 @@ BASE = Path(__file__).resolve().parent.parent
 MODEL_PATH = BASE / "models" / "intrushield_v3_final.joblib"
 META_PATH = BASE / "models" / "model_metadata.json"
 
-MAX_MB = 250
-CHUNK_SIZE = 100_000
+MAX_MB = int(os.environ.get("INTRUSHIELD_MAX_UPLOAD_MB", "250"))
+CHUNK_SIZE = int(os.environ.get("INTRUSHIELD_CHUNK_SIZE", "100000"))
 PREVIEW_LIMIT = 100
 
 RESULTS_DIR = Path(tempfile.gettempdir()) / "intrushield_results"
@@ -184,7 +185,7 @@ def health():
 
     loaded = MODEL is not None
 
-    return jsonify({
+    response = jsonify({
         "status": "ok" if loaded else "error",
         "model_loaded": loaded,
         "model_name": MODEL_NAME,
@@ -192,6 +193,7 @@ def health():
         "classes": len(CLASSES) if loaded else None,
         "max_upload_mb": MAX_MB
     })
+    return response, 200 if loaded else 503
 
 
 @app.get("/model-info")
@@ -266,7 +268,7 @@ def predict():
             for chunk in reader:
 
                 chunk.columns = [
-                    str(column).strip()
+                    str(column).lstrip("\ufeff").strip()
                     for column in chunk.columns
                 ]
 
@@ -388,21 +390,29 @@ def predict():
 
         if total_rows == 0:
 
+            output_path.unlink(missing_ok=True)
+
             return error_response(
                 "The CSV contains no data rows."
             )
 
     except pd.errors.EmptyDataError:
 
+        output_path.unlink(missing_ok=True)
+
         return error_response("The CSV file is empty.")
 
     except pd.errors.ParserError:
+
+        output_path.unlink(missing_ok=True)
 
         return error_response(
             "The CSV could not be parsed. Check its format."
         )
 
     except UnicodeDecodeError:
+
+        output_path.unlink(missing_ok=True)
 
         return error_response(
             "The CSV encoding could not be read."
