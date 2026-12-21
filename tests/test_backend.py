@@ -13,8 +13,23 @@ from backend import app as backend
 class FixedModel:
     classes_ = np.array([0, 1])
 
+    def __init__(self):
+        self.seen_features = []
+
     def predict_proba(self, features):
+        values = features.to_numpy() if hasattr(features, "to_numpy") else np.asarray(features)
+        self.seen_features.append(values.copy())
         return np.tile([0.75, 0.25], (len(features), 1))
+
+
+class FixedImputer:
+    def __init__(self):
+        self.seen_features = []
+
+    def transform(self, features):
+        values = features.to_numpy()
+        self.seen_features.append(values.copy())
+        return values
 
 
 class PredictionApiTests(unittest.TestCase):
@@ -46,9 +61,11 @@ class PredictionApiTests(unittest.TestCase):
         )
 
     def test_bom_header_and_chunked_upload_return_full_download_contract(self):
-        response = self.upload(
-            b"\xef\xbb\xbffeature_a,feature_b,Label\n1,2,BENIGN\n3,4,DDoS\n5,6,BENIGN\n"
-        )
+        imputer = FixedImputer()
+        with mock.patch.object(backend, "IMPUTER", imputer):
+            response = self.upload(
+                b"\xef\xbb\xbffeature_b,Label,feature_a\n2,BENIGN,1\n4,DDoS,3\n6,BENIGN,5\n"
+            )
         payload = response.get_json()
 
         self.assertEqual(response.status_code, 200)
@@ -57,9 +74,13 @@ class PredictionApiTests(unittest.TestCase):
         self.assertEqual(payload["average_probability"], 0.75)
         self.assertNotIn("average_confidence", payload)
         self.assertEqual(len(payload["predictions"]), 3)
+        self.assertEqual([len(batch) for batch in imputer.seen_features], [2, 1])
+        self.assertEqual(imputer.seen_features[0][0].tolist(), [1.0, 2.0])
+        self.assertEqual(backend.MODEL.seen_features[0][0].tolist(), [1.0, 2.0])
 
         download = self.client.get("/download/" + payload["result_id"])
         records = list(csv.DictReader(io.StringIO(download.get_data(as_text=True))))
+        download.close()
         self.assertEqual(len(records), 3)
         self.assertIn("Predicted_Label", records[0])
 
@@ -100,6 +121,24 @@ class PredictionApiTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 400)
         self.assertEqual(list(Path(self.results_dir.name).iterdir()), [])
+
+    def test_expired_result_cleanup_preserves_active_download(self):
+        result_id = "a" * 32
+        result_path = Path(self.results_dir.name) / (result_id + ".csv")
+        result_path.write_text("row\n1\n", encoding="utf-8")
+        expired_at = result_path.stat().st_mtime + 3600
+
+        with mock.patch.object(backend, "RESULT_TTL_SECONDS", 60):
+            with backend.RESULTS_LOCK:
+                backend.ACTIVE_RESULTS.add(result_id)
+            backend.cleanup_expired_results(now=expired_at)
+            self.assertTrue(result_path.exists())
+
+            with backend.RESULTS_LOCK:
+                backend.ACTIVE_RESULTS.discard(result_id)
+            backend.cleanup_expired_results(now=expired_at)
+
+        self.assertFalse(result_path.exists())
 
 
 if __name__ == "__main__":

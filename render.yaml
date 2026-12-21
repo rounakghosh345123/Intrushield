@@ -13,6 +13,6 @@ services:
       - key: PYTHON_VERSION
         value: 3.11.9
       - key: INTRUSHIELD_MAX_UPLOAD_MB
-        value: 50
+        value: 250
       - key: INTRUSHIELD_CHUNK_SIZE
-        value: 25000
+        value: 5000
