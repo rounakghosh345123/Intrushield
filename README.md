@@ -27,7 +27,7 @@ Open `http://127.0.0.1:5000`. The app loads `models\intrushield_v3_final.joblib`
 
 ## Deploy to Render
 
-The repository includes a Render Blueprint in `render.yaml`. After the deployment branch is pushed, open the [Render Blueprint deployment page](https://render.com/deploy?repo=https://github.com/rounakghosh345123/Intrushield/tree/rounakghosh345123-intrushield-v3-redesign) and connect your Render account. Review the service settings and create the web service. Render builds with the pinned Python dependencies, starts Gunicorn, and checks `/health`; a missing model causes the health check to fail.
+The repository includes a Render Blueprint in `render.yaml`. The existing Render service is connected to `main`; after merging changes to that branch, use **Manual Deploy → Deploy latest commit** in the Render dashboard. For a new Blueprint deployment, connect the repository and review the service settings before creating the service. Render builds with the pinned Python dependencies, starts Gunicorn, and checks `/health`; a missing model causes the health check to fail.
 
 The Blueprint uses Render's free web-service plan, which can sleep when idle. Its temporary filesystem is not durable, so generated prediction downloads may disappear after a restart. The service keeps the 250 MB upload limit and processes 5,000 rows per chunk by default; `INTRUSHIELD_CHUNK_SIZE` can be set to another positive value. Inference requests are serialized in the single application process to avoid simultaneous model working sets; requests wait synchronously rather than using a task queue. Larger chunks or model loading alongside other services may still exceed the free instance's memory.
 
