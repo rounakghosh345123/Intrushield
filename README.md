@@ -12,7 +12,7 @@ INTRUSHIELD V3 is a research-oriented, multiclass network intrusion detection pr
 
 ## Verified project scope
 
-- Dataset: CICIDS2017. CICIDS2018 is excluded.
+- Dataset: CICIDS2017
 - Saved estimator: `HistGradientBoostingClassifier`, with a training-fitted median imputer in the saved bundle.
 - Model input: the exact **69 feature names** in `models/model_metadata.json`; the model covers **12 classes** listed there. The saved model and feature schema are retained as-is.
 - The model metadata records scikit-learn 1.9.1. Install that version when loading the serialized model.
@@ -33,9 +33,9 @@ INTRUSHIELD V3 is a research-oriented, multiclass network intrusion detection pr
 
 <br>
 
-| 🎯 Classes | 🧬 Input Features | 🏆 Held-out Accuracy | ⚖️ Balanced Accuracy | 🎚️ Macro F1 |
-|:---:|:---:|:---:|:---:|:---:|
-| **12** | **69** | **99.87%** | **91.83%** | **90.33%** |
+| 🎯 Classes | 🧬 Input Features | ⚖️ Held-out Balanced Accuracy | 🎚️ Macro F1 |
+|:---:|:---:|:---:|:---:|
+| **12** | **69** | **91.83%** | **90.33%** |
 
 </div>
 
@@ -270,7 +270,6 @@ Candidate models were compared in the experimentation notebooks before the final
 
 | Metric | Score |
 |---|---:|
-| Accuracy | 99.8686% |
 | Balanced Accuracy | 91.8252% |
 | Macro Precision | 89.2532% |
 | Macro Recall | 91.8252% |
@@ -281,21 +280,20 @@ Candidate models were compared in the experimentation notebooks before the final
 
 | Metric | Mean |
 |---|---:|
-| Accuracy | 99.838% |
 | Balanced Accuracy | 91.083% |
 | Macro Precision | 88.903% |
 | Macro Recall | 91.083% |
 | Macro F1 | 89.608% |
 | Weighted F1 | 99.840% |
 
-### Why not just look at accuracy?
+### Why balanced accuracy and macro F1 matter
 
-CICIDS2017 is **heavily imbalanced**: benign and a few large attack classes dominate. A model can score very high accuracy while performing poorly on rare attacks. That is why this project emphasises:
+CICIDS2017 is **heavily imbalanced**: benign and a few large attack classes dominate. Balanced Accuracy and Macro F1 therefore provide a more informative view of performance across the supported classes:
 
 - **Balanced Accuracy** — the average recall across classes, so every class counts equally.
 - **Macro F1** — the unweighted mean of per-class F1, which exposes weakness on minority classes.
 
-The gap between accuracy (~99.9%) and Macro F1 (~90%) shows that **minority classes remain the hard part** — notably **Bot**, **Web Attack - Brute Force** and **Web Attack - XSS**.
+The results show that **minority classes remain the hard part** — notably **Bot**, **Web Attack - Brute Force** and **Web Attack - XSS**.
 
 ### What these numbers do — and don't — show
 
